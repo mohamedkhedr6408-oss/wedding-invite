@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>دعوة فرح خضر & سارة</title>
+  <style>
+    body {
+      font-family: 'Amiri', serif;
+      background: #fff8f0;
+      text-align: center;
+      color: #444;
+    }
+    h1 {
+      font-size: 3em;
+      color: #b8860b;
+    }
+    .details {
+      margin-top: 20px;
+      font-size: 1.2em;
+    }
+    .countdown {
+      margin-top: 30px;
+      font-size: 1.5em;
+      color: #d2691e;
+    }
+    button {
+      margin: 10px;
+      padding: 10px 20px;
+      background: #b8860b;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1 id="names">خضر & سارة</h1>
+  <p class="details" id="invite">نتشرف بدعوتكم لحضور حفل زفافنا</p>
+  <p class="details" id="date">📅 التاريخ: 20 سبتمبر 2026 - الساعة 7 مساءً</p>
+  <p class="details" id="place">📍 المكان: قلعة محمد علي</p>
+
+  <div class="countdown" id="countdown"></div>
+
+  <button onclick="alert('شكراً لتأكيد حضورك!')">تأكيد الحضور (RSVP)</button>
+  <br>
+  <button onclick="switchLang('ar')">عربي</button>
+  <button onclick="switchLang('en')">English</button>
+
+  <script>
+    // عداد تنازلي
+    const weddingDate = new Date("Sep 20, 2026 19:00:00").getTime();
+    const countdownElement = document.getElementById("countdown");
+
+    setInterval(() => {
+      const now = new Date().getTime();
+      const distance = weddingDate - now;
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+
+      countdownElement.innerHTML = `⏳ باقي ${days} يوم ${hours} ساعة ${minutes} دقيقة`;
+    }, 1000);
+
+    // تبديل اللغة
+    function switchLang(lang) {
+      if (lang === 'en') {
+        document.getElementById("names").innerText = "Khadr & Sara";
+        document.getElementById("invite").innerText = "We are honored to invite you to our wedding";
+        document.getElementById("date").innerText = "📅 Date: September 20, 2026 - 7:00 PM";
+        document.getElementById("place").innerText = "📍 Venue: Mohamed Ali Castle";
+      } else {
+        document.getElementById("names").innerText = "خضر & سارة";
+        document.getElementById("invite").innerText = "نتشرف بدعوتكم لحضور حفل زفافنا";
+        document.getElementById("date").innerText = "📅 التاريخ: 20 سبتمبر 2026 - الساعة 7 مساءً";
+        document.getElementById("place").innerText = "📍 المكان: قلعة محمد علي";
+      }
+    }
+  </script>
+</body>
+</html>
